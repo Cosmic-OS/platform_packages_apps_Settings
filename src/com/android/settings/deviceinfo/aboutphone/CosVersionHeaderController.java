@@ -6,8 +6,6 @@
 package com.android.settings.deviceinfo.aboutphone;
 
 import android.content.Context;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
 import android.os.SystemProperties;
 import android.widget.TextView;
 
@@ -22,9 +20,6 @@ public class CosVersionHeaderController extends BasePreferenceController {
 
     // <number>-<codename>-<device>-<type>-<date>
     private static final String KEY_COS_VERSION_PROP = "ro.lineage.display.version";
-
-    private static final int[] VERSION_COLORS = {
-            0xFF45C8FF, 0xFF8A7DFF, 0xFFC86BFF, 0xFFFF5FA8, 0xFFFF8A5C, 0xFFFFC85A};
 
     public CosVersionHeaderController(Context context, String key) {
         super(context, key);
@@ -53,9 +48,5 @@ public class CosVersionHeaderController extends BasePreferenceController {
         }
         name.setText(parts[1] + " " + parts[0]);
         build.setText(parts[2].replace("-", " · "));
-
-        final float width = name.getPaint().measureText(name.getText().toString());
-        name.getPaint().setShader(new LinearGradient(0, 0, width, 0, VERSION_COLORS,
-                null /* positions */, Shader.TileMode.CLAMP));
     }
 }
