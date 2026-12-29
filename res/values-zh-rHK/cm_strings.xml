@@ -17,7 +17,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="advanced_keyboard_settings_title">進階設定</string>
     <string name="adb_enable_root">Root 權限偵錯</string>
-    <string name="lineagelicense_title">LineageOS 法律條款</string>
+    <string name="lineagelicense_title">Cosmic-OS 法律條款</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {再 # 個步驟即可啟用開發人員選項。}
       other   {再 # 個步驟即可啟用開發人員選項。}

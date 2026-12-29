@@ -23,7 +23,7 @@
     <string name="backup_transport_title">காப்பு வழங்கியைத் தேர்ந்தெடுக்க</string>
     <string name="berry_black_theme_title">மாசற்ற கருமை</string>
     <string name="berry_black_theme_summary">இருள் தோற்றத்திற்கு மாசற்ற கருமை பின்னணி</string>
-    <string name="lineagelicense_title">LineageOS சட்டம்</string>
+    <string name="lineagelicense_title">Cosmic-OS சட்டம்</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {நீர் # படி தொலைவில் உள்ளீர், வளர்ச்சி அமைவுகளை இயக்குவதற்கு.}
       other   {நீர் # படி தொலைவில் உள்ளீர், வளர்ச்சி அமைவுகளை இயக்குவதற்கு.}

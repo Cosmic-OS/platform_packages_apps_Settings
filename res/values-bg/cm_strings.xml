@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Изберете доставчик на резервни копия</string>
     <string name="berry_black_theme_title">Натурално черно</string>
     <string name="berry_black_theme_summary">Натурален черен фон за тъмна тема</string>
-    <string name="lineagelicense_title">LineageOS правна информация</string>
+    <string name="lineagelicense_title">Cosmic-OS правна информация</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Остава # стъпка до активиране настройките за разработчици.}
       other   {Остават # стъпки до активиране настройките за разработчици.}

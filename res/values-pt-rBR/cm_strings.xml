@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Selecione o provedor de backup</string>
     <string name="berry_black_theme_title">Preto profundo</string>
     <string name="berry_black_theme_summary">Preto profundo como a cor de fundo do tema escuro</string>
-    <string name="lineagelicense_title">Informações legais do LineageOS</string>
+    <string name="lineagelicense_title">Informações legais do Cosmic-OS</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Você está agora a # passo de ativar as configurações de desenvolvimento.}
       other   {Você está agora a # passos de ativar as configurações de desenvolvimento.}

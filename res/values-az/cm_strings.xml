@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Nüsxələmə provayderini seç</string>
     <string name="berry_black_theme_title">Təmiz qara</string>
     <string name="berry_black_theme_summary">Qaranlıq tema üçün təmiz qara arxaplan</string>
-    <string name="lineagelicense_title">LineageOS qanuni</string>
+    <string name="lineagelicense_title">Cosmic-OS qanuni</string>
     <string name="show_dev_countdown_cm">{count, plural,
       one {}=1      {Tərtibatçı ayarlarını fəallaşdırmaq üçün # addım qalıb.}
       other   {Tərtibatçı ayarlarını fəallaşdırmaq üçün # addım qalıb.}

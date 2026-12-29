@@ -19,7 +19,7 @@
     <string name="adb_enable_summary_root">Дозволити налагодження Android із правами суперкористувача</string>
     <string name="backup_transport_setting_label">Змінити провайдера резервного копіювання</string>
     <string name="backup_transport_title">Оберіть провайдера резервного копіювання</string>
-    <string name="lineagelicense_title">Політика конфіденційності LineageOS</string>
+    <string name="lineagelicense_title">Політика конфіденційності Cosmic-OS</string>
     <string name="show_dev_on_cm">Ви увімкнули налаштування розробника!</string>
     <string name="show_dev_already_cm">Це зайве, параметри розробки вже ввімкнено.</string>
     <string name="status_bar_double_tap_to_sleep_title">Торкніться для сну</string>

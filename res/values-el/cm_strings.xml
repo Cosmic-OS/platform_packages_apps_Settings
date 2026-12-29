@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Επιλέξτε πάροχο αντιγράφων ασφαλείας</string>
     <string name="berry_black_theme_title">Αμιγές μαύρο</string>
     <string name="berry_black_theme_summary">Αμιγές μαύρο παρασκήνιο για το σκοτεινό θέμα</string>
-    <string name="lineagelicense_title">Νομικές πληροφορίες LineageOS</string>
+    <string name="lineagelicense_title">Νομικές πληροφορίες Cosmic-OS</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Βρίσκεστε πλέον # βήμα μακριά από την ενεργοποίηση των ρυθμίσεων προγραμματιστή.}
       other   {Βρίσκεστε πλέον # βήματα μακριά από την ενεργοποίηση των ρυθμίσεων προγραμματιστή.}

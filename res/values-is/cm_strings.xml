@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Veldu öryggisafritunarveitu</string>
     <string name="berry_black_theme_title">Hreint svart</string>
     <string name="berry_black_theme_summary">Hreinn svartur bakgrunnur í dökku þema</string>
-    <string name="lineagelicense_title">Lagalegir fyrirvarar LineageOS</string>
+    <string name="lineagelicense_title">Lagalegir fyrirvarar Cosmic-OS</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Þú ert núna # skref frá því að virkja þróunarstillingar.}
       other   {Þú ert núna # skref frá því að virkja þróunarstillingar.}

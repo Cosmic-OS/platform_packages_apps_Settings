@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Yedekleme sağlayıcısını seçin</string>
     <string name="berry_black_theme_title">Saf siyah</string>
     <string name="berry_black_theme_summary">Karanlık tema için saf siyah arka plan</string>
-    <string name="lineagelicense_title">LineageOS yasal</string>
+    <string name="lineagelicense_title">Cosmic-OS yasal</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Geliştirici seçeneklerini açmanıza # adım kaldı.}
       other   {Geliştirici seçeneklerini açmanıza # adım kaldı.}

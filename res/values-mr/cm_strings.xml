@@ -15,7 +15,7 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lineagelicense_title">LineageOS लिगल</string>
+    <string name="lineagelicense_title">Cosmic-OS लिगल</string>
     <string name="show_dev_on_cm">तुम्ही विकास सेटिंग्ज सक्षम केली आहेत!</string>
     <string name="show_dev_already_cm">गरज नाही, तुम्ही आधीच विकास सेटिंग्ज सक्षम केली आहेत.</string>
     <string name="high_touch_sensitivity_title">उच्च स्पर्श संवेदनक्षमता</string>

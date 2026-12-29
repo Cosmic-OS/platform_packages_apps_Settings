@@ -21,7 +21,7 @@
     <string name="backup_transport_title">Pilih penyedia cadangan</string>
     <string name="berry_black_theme_title">Hitam</string>
     <string name="berry_black_theme_summary">Latar belakang hitam untuk tema gelap</string>
-    <string name="lineagelicense_title">Hukum LineageOS</string>
+    <string name="lineagelicense_title">Hukum Cosmic-OS</string>
     <string name="show_dev_countdown_cm">{count, plural,
       =1      {Sekarang Anda # langkah lagi untuk mengaktifkan opsi pengembang}
       other   {Sekarang anda # langkah lagi untuk mengaktifkan opsi pengembang}

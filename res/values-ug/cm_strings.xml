@@ -23,7 +23,7 @@
     <string name="backup_transport_title">زاپاس تەمىنلىگۈچى تاللىنىدۇ</string>
     <string name="berry_black_theme_title">ساپ قارا رەڭ</string>
     <string name="berry_black_theme_summary">قاراڭغۇ ئۆرنەك ئۈچۈن ساق قارا تەگلىك</string>
-    <string name="lineagelicense_title">LineageOS قانۇن ئۇچۇرى</string>
+    <string name="lineagelicense_title">Cosmic-OS قانۇن ئۇچۇرى</string>
     <string name="show_dev_countdown_cm">{count, plural,
       one {}=1      {سىز ئىجادىيەت تەڭشىكىنى قوزغىتىشقا يەنە # قەدەم قالدىڭىز.}
       other   {سىز ئىجادىيەت تەڭشىكىنى قوزغىتىشقا يەنە # قەدەم قالدىڭىز.}

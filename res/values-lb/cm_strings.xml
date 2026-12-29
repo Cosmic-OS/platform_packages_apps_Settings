@@ -15,7 +15,7 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lineagelicense_title">Rechtlech Hiweiser iwwer LineageOS</string>
+    <string name="lineagelicense_title">Rechtlech Hiweiser iwwer Cosmic-OS</string>
     <string name="show_dev_on_cm">Du hues d\'Entwéckleroptiounen aktivéiert!</string>
     <string name="show_dev_already_cm">Net néideg, du hues d\'Entwécklungsoptioune schonn aktivéiert.</string>
     <string name="high_touch_sensitivity_title">Héich Beréierungsempfindlechkeet</string>

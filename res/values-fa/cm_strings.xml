@@ -23,7 +23,7 @@
     <string name="backup_transport_title">ارائه دهنده پشتیبان را انتخاب کنید</string>
     <string name="berry_black_theme_title">مشکی محض</string>
     <string name="berry_black_theme_summary">پس‌زمینه‌ی مشکی محض برای تم تیره</string>
-    <string name="lineagelicense_title">موارد حقوقی سایانوژن‌مود</string>
+    <string name="lineagelicense_title">موارد حقوقی Cosmic-OS</string>
     <string name="show_dev_countdown_cm">{count, plural,
  =1 {اکنون # قدم با فعال کردن تنظیمات توسعه فاصله دارید.}
  other {اکنون # قدم با فعال کردن تنظیمات توسعه فاصله دارید.}

@@ -15,7 +15,7 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lineagelicense_title">LineageOS Regs</string>
+    <string name="lineagelicense_title">Cosmic-OS Regs</string>
     <string name="show_dev_on_cm">Jy het die ontwikkeling opsies geaktiveer!</string>
     <string name="show_dev_already_cm">Nie nodig, het jy reeds die ontwikkeling opsies geaktiveer.</string>
     <string name="heads_up_notifications_enabled_title">Swewende kennisgewings</string>

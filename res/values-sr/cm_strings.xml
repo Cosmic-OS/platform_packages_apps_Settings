@@ -17,7 +17,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="adb_enable_root">Откл. грешака с root приступом</string>
     <string name="adb_enable_summary_root">Дозволи покретање Android отклањања грешака као root</string>
-    <string name="lineagelicense_title">Политика приватности LineageOS-а</string>
+    <string name="lineagelicense_title">Политика приватности Cosmic-OS-а</string>
     <string name="show_dev_on_cm">Омогућили сте опције за програмера.</string>
     <string name="show_dev_already_cm">Нема потебе, опције за програмера су већ омогућене.</string>
     <string name="status_bar_double_tap_to_sleep_title">Додир за спавање</string>

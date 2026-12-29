@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Seleccionar provedor de copias de seguranza</string>
     <string name="berry_black_theme_title">Negro puro</string>
     <string name="berry_black_theme_summary">Fondo negro puro para o tema escuro</string>
-    <string name="lineagelicense_title">Licenza de LineageOS</string>
+    <string name="lineagelicense_title">Licenza de Cosmic-OS</string>
     <string name="show_dev_on_cm">Activou a configuración de desenvolvemento!</string>
     <string name="show_dev_already_cm">Non fai falla, a configuración de desenvolvemento xa están activa.</string>
     <string name="status_bar_double_tap_to_sleep_title">Tocar para suspender</string>

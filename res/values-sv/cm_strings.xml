@@ -23,7 +23,7 @@
     <string name="backup_transport_title">Välj säkerhetskopieringsleverantör</string>
     <string name="berry_black_theme_title">Helsvart</string>
     <string name="berry_black_theme_summary">Helsvart bakgrund för mörkt tema</string>
-    <string name="lineagelicense_title">LineageOS Juridik</string>
+    <string name="lineagelicense_title">Cosmic-OS Juridik</string>
     <string name="show_dev_on_cm">Du har aktiverat utvecklingsinställningar!</string>
     <string name="show_dev_already_cm">Det behövs inte, du har redan aktiverat utvecklingsinställningar.</string>
     <string name="status_bar_double_tap_to_sleep_title">Dubbeltryck för att släcka skärmen</string>

@@ -15,7 +15,7 @@
      limitations under the License.
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="lineagelicense_title">LineageOS juridisk</string>
+    <string name="lineagelicense_title">Cosmic-OS juridisk</string>
     <string name="show_dev_on_cm">Du har aktivert innstillinger for utviklere!</string>
     <string name="show_dev_already_cm">Ikke nødvendig, du allerede har aktivert utviklingsinnstillinger.</string>
     <string name="heads_up_notifications_enabled_title">Varselvindu</string>
