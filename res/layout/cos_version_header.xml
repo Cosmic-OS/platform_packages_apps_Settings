@@ -5,9 +5,9 @@
 -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/cos_version_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingHorizontal="16dp"
     android:paddingVertical="8dp">
 
     <FrameLayout
@@ -48,7 +48,9 @@
 
                 <ImageView
                     android:layout_width="match_parent"
-                    android:layout_height="22dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="1dp"
+                    android:adjustViewBounds="true"
                     android:contentDescription="Cosmic-OS"
                     android:scaleType="fitStart"
                     android:src="@drawable/cos_header_wordmark"/>
@@ -57,7 +59,8 @@
                     android:id="@+id/cos_version_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="12dp"
+                    android:includeFontPadding="false"
                     android:textColor="#FFFFC45E"
                     android:textSize="20sp"/>
 
@@ -65,7 +68,10 @@
                     android:id="@+id/cos_version_build"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="6dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
                     android:textColor="#FFC9BDF0"
                     android:textSize="13sp"/>
             </LinearLayout>

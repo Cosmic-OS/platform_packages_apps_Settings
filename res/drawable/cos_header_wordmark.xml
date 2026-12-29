@@ -4,35 +4,35 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="236dp"
+    android:width="239dp"
     android:height="22dp"
-    android:viewportWidth="1242"
-    android:viewportHeight="116">
-    <group android:translateX="8" android:translateY="8">
+    android:viewportWidth="1240"
+    android:viewportHeight="114">
+    <group android:translateX="7" android:translateY="7">
         <path android:pathData="M98 0H46A46 46 0 0 0 0 46V54A46 46 0 0 0 46 100H98" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="162" android:translateY="8">
+    <group android:translateX="161" android:translateY="7">
         <path android:pathData="M46 0H66A46 46 0 0 1 112 46V54A46 46 0 0 1 66 100H46A46 46 0 0 1 0 54V46A46 46 0 0 1 46 0Z" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="330" android:translateY="8">
+    <group android:translateX="329" android:translateY="7">
         <path android:pathData="M94 0H26A25 25 0 0 0 26 50H72A25 25 0 0 1 72 100H2" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="484" android:translateY="8">
+    <group android:translateX="483" android:translateY="7">
         <path android:pathData="M0 100V0L58 66L116 0V100" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="656" android:translateY="8">
+    <group android:translateX="655" android:translateY="7">
         <path android:pathData="M0 0V100" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="712" android:translateY="8">
+    <group android:translateX="711" android:translateY="7">
         <path android:pathData="M98 0H46A46 46 0 0 0 0 46V54A46 46 0 0 0 46 100H98" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="866" android:translateY="8">
+    <group android:translateX="865" android:translateY="7">
         <path android:pathData="M0 50H46" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="968" android:translateY="8">
+    <group android:translateX="967" android:translateY="7">
         <path android:pathData="M46 0H66A46 46 0 0 1 112 46V54A46 46 0 0 1 66 100H46A46 46 0 0 1 0 54V46A46 46 0 0 1 46 0Z" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
-    <group android:translateX="1136" android:translateY="8">
+    <group android:translateX="1135" android:translateY="7">
         <path android:pathData="M94 0H26A25 25 0 0 0 26 50H72A25 25 0 0 1 72 100H2" android:strokeWidth="14" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#FFF6F2FF"/>
     </group>
 </vector>
