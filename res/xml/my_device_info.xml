@@ -22,6 +22,12 @@
     android:title="@string/about_settings">
 
     <com.android.settingslib.widget.LayoutPreference
+        android:key="cos_version_header"
+        android:layout="@layout/cos_version_header"
+        android:selectable="false"
+        settings:controller="com.android.settings.deviceinfo.aboutphone.CosVersionHeaderController"/>
+
+    <com.android.settingslib.widget.LayoutPreference
         android:key="my_device_info_header"
         android:layout="@layout/settings_entity_header"
         android:selectable="false"
