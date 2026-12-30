@@ -107,8 +107,15 @@ public class SetupFingerprintEnrollFindSensor extends FingerprintEnrollFindSenso
             AlertDialog.Builder builder =
                     ThemeHelper.shouldApplyGlifExpressiveStyle(getContext())
                             ? new MaterialAlertDialogBuilder(getActivity(),
-                                    com.google.android.setupdesign.R.style
-                                            .SudGlifExpressiveDialogTheme)
+                                    R.style.Theme_Settings_SetupDialog)
+                                    // The glass of the phone's own dialogs, which has room
+                                    // around it already.
+                                    .setBackground(getActivity().getDrawable(
+                                            R.drawable.setup_dialog_background))
+                                    .setBackgroundInsetStart(0)
+                                    .setBackgroundInsetTop(0)
+                                    .setBackgroundInsetEnd(0)
+                                    .setBackgroundInsetBottom(0)
                             : new AlertDialog.Builder(getActivity());
             builder.setTitle(R.string.setup_fingerprint_enroll_skip_title)
                     .setPositiveButton(R.string.skip_anyway_button_label, this)

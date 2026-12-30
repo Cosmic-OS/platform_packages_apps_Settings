@@ -114,10 +114,18 @@
         <item name="android:alertDialogTheme">@style/Theme.Expressive.Dialog.Alert.DayNight</item>
     </style>
 
+    <!-- The questions of the setup. They are on glass, so what is in them has no colour behind it. -->
+    <drawable name="setup_dialog_background">@*android:drawable/dialog_background_glass</drawable>
+    <style name="Theme.Settings.SetupDialog" parent="@style/SudGlifExpressiveDialogTheme">
+        <item name="alertDialogTheme">@style/Theme.Settings.SetupDialog</item>
+        <item name="android:background">@null</item>
+    </style>
+
     <style name="Theme.Expressive.Dialog.Alert.DayNight" parent="@style/SudGlifExpressiveDialogTheme">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
         <item name="android:colorAccent">@color/settingslib_materialColorPrimary</item>
         <item name="android:colorBackground">@color/settingslib_materialColorSurfaceContainerHigh</item>
-        <item name="android:background">@color/sud_color_surface_container_high</item>
+        <item name="android:background">@null</item>
         <item name="android:fontFamily">@string/sudGlifExpressiveDialogFontFamily</item>
         <item name="android:windowTitleStyle">@style/SudGlifExpressiveWindowTitleTextAppearance</item>
         <item name="android:textColorPrimary">@color/sud_on_surface_variant</item>

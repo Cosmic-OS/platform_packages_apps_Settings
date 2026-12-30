@@ -104,7 +104,13 @@ public class SetupSkipDialog extends InstrumentedDialogFragment
         if (getArguments().getBoolean(EXTRA_KEY_USE_EXPRESSIVE_STYLE)) {
             final Content content = getContent();
             return new MaterialAlertDialogBuilder(getContext(),
-                    com.google.android.setupdesign.R.style.SudGlifExpressiveDialogTheme)
+                    R.style.Theme_Settings_SetupDialog)
+                    // The glass of the phone's own dialogs, which has room around it already.
+                    .setBackground(getContext().getDrawable(R.drawable.setup_dialog_background))
+                    .setBackgroundInsetStart(0)
+                    .setBackgroundInsetTop(0)
+                    .setBackgroundInsetEnd(0)
+                    .setBackgroundInsetBottom(0)
                     .setPositiveButton(content.positiveButton(), this)
                     .setNegativeButton(content.negativeButton(), this)
                     .setTitle(content.title())

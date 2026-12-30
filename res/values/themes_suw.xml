@@ -235,10 +235,12 @@
     </style>
 
     <style name="GlifV2ThemeAlertDialog" parent="SuwAlertDialogThemeCompat">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
     <style name="GlifV2ThemeAlertDialog.Light" parent="SuwAlertDialogThemeCompat.Light">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
         <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
