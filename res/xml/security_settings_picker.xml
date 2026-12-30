@@ -55,16 +55,19 @@
     <com.android.settingslib.RestrictedPreference
             android:key="unlock_skip_fingerprint"
             android:title="@string/fingerprint_unlock_skip_fingerprint"
+            android:icon="@drawable/ic_fingerprint_24dp"
             android:persistent="false"/>
 
     <com.android.settingslib.RestrictedPreference
             android:key="unlock_skip_face"
             android:title="@string/face_unlock_skip_face"
+            android:icon="@drawable/ic_face_24dp"
             android:persistent="false"/>
 
     <com.android.settingslib.RestrictedPreference
         android:key="unlock_skip_biometrics"
         android:title="@string/biometrics_unlock_skip_biometrics"
+        android:icon="@drawable/ic_fingerprint_24dp"
         android:persistent="false"/>
 
     <PreferenceCategory
