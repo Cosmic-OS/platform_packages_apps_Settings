@@ -18,10 +18,19 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
 
+    <!-- Dialogs are of glass, like those of the system -->
+    <style name="Theme.AlertDialog.Glass" parent="Theme.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+    </style>
+
+    <style name="Theme.DeviceDefault.AlertDialog.Glass" parent="Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive">
+        <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+    </style>
+
     <style name="Transparent.Expressive">
-        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.Glass</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.Glass</item>
     </style>
 
     <style name="Theme.Settings.Expressive" parent="Theme.SettingsBase.Expressive">
@@ -56,9 +65,9 @@
         <item name="preferenceBackgroundColor">@drawable/preference_background</item>
 
         <!-- For AndroidX AlertDialog -->
-        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.Glass</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.Glass</item>
 
         <item name="*android:lockPatternStyle">@style/LockPatternStyleExpressive</item>
 
