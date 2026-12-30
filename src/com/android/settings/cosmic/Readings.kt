@@ -45,9 +45,11 @@ object Readings {
     fun battery(context: Context): Reading {
         val battery = context.getSystemService(BatteryManager::class.java)!!
         val share = battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) / 100f
-        val line = if (battery.isCharging) {
+        val line = if (battery.isCharging && share < 1f) {
             val left = battery.computeChargeTimeRemaining()
             if (left > 0) context.getString(R.string.cosmic_battery_full_in, DateUtils.formatDuration(left)) else context.getString(R.string.cosmic_battery_charging)
+        } else if (battery.isCharging || battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_STATUS) == BatteryManager.BATTERY_STATUS_FULL) {
+            context.getString(com.android.settingslib.R.string.battery_info_status_full)
         } else {
             context.getSystemService(PowerManager::class.java)?.batteryDischargePrediction?.takeIf { it.toMinutes() > 0 }
                 ?.let { context.getString(R.string.cosmic_battery_left, DateUtils.formatDuration(it.toMillis())) }
