@@ -8,6 +8,7 @@ package com.android.settings.cosmic
 import android.app.settings.SettingsEnums
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
 import android.util.AttributeSet
 import android.util.Log
 import android.view.Gravity
@@ -146,7 +147,7 @@ class HomeHeader @JvmOverloads constructor(context: Context, attrs: AttributeSet
     private fun dial(icon: Int, name: Int, open: () -> Unit) = Dial(context, context.getDrawable(icon)?.mutate(), context.getString(name)).apply { setOnClickListener { open() } }
 
     private fun open(page: Class<*>, title: Int) =
-        SubSettingLauncher(context).setDestination(page.name).setTitleRes(title).setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE).launch()
+        SubSettingLauncher(context).setDestination(page.name).setArguments(Bundle()).setTitleRes(title).setSourceMetricsCategory(SettingsEnums.SETTINGS_HOMEPAGE).launch()
 
     private fun start(intent: Intent) {
         runCatching { context.startActivity(intent) }.onFailure { Log.w("CosmicHomeHeader", "There is nothing to open", it) }
