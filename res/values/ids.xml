@@ -62,4 +62,7 @@
     <item type="id" name="display_block_selection_marker" />
 
     <item type="id" name="satellite_prompt_notification_id" />
+
+    <!-- The bar of SettingsLib's pages, which many fragments look for. The home has none. -->
+    <item type="id" name="app_bar" />
 </resources>
