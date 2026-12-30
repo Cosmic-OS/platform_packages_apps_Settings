@@ -256,8 +256,8 @@ public class SettingsHomepageActivity extends FragmentActivity implements
             return;
         }
 
-        setupEdgeToEdge();
         setContentView(R.layout.settings_homepage_container);
+        setupEdgeToEdge();
 
         mIsTwoPane = ActivityEmbeddingUtils.isAlreadyEmbedded(this);
 
@@ -418,17 +418,23 @@ public class SettingsHomepageActivity extends FragmentActivity implements
 
     private void setupEdgeToEdge() {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        final View list = findViewById(R.id.homepage_container);
+        final View search = findViewById(R.id.app_bar_container);
+        final int listBottom = list.getPaddingBottom();
+        final int searchBottom = search.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content),
                 (v, windowInsets) -> {
                     Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                             | WindowInsetsCompat.Type.displayCutout());
                     // Apply the insets paddings to the view.
-                    v.setPadding(insets.left, 0, insets.right, insets.bottom);
+                    v.setPadding(insets.left, 0, insets.right, 0);
 
-                    // The list goes on behind the status bar.
-                    View list = findViewById(R.id.main_content_scrollable_container);
+                    // The list goes on behind both bars, and fades out there. It wouldn't in its
+                    // own padding, so that is around what it holds.
                     list.setPadding(list.getPaddingLeft(), insets.top, list.getPaddingRight(),
-                            list.getPaddingBottom());
+                            listBottom + insets.bottom);
+                    search.setPadding(search.getPaddingLeft(), search.getPaddingTop(),
+                            search.getPaddingRight(), searchBottom + insets.bottom);
 
                     // Return CONSUMED if you don't want the window insets to keep being
                     // passed down to descendant views.
