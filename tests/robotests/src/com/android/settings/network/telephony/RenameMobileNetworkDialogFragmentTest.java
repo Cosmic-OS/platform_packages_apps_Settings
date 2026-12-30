@@ -38,7 +38,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Spinner;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentActivity;
@@ -144,8 +143,7 @@ public class RenameMobileNetworkDialogFragmentTest {
         final EditText nameView = mFragment.getNameView();
         nameView.setText("test2");
 
-        final Spinner colorSpinnerView = mFragment.getColorSpinnerView();
-        colorSpinnerView.setSelection(0);
+        mFragment.getColorGrid().setChosen(Color.parseColor("#ff006D74" /* cyan */));
 
         final Button positiveButton = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
         positiveButton.performClick();
@@ -180,8 +178,8 @@ public class RenameMobileNetworkDialogFragmentTest {
         startDialog();
         mFragment.populateView(view);
 
-        final Spinner colorSpinnerView = mFragment.getColorSpinnerView();
-        assertThat(colorSpinnerView.getSelectedItemPosition()).isEqualTo(1);
+        assertThat(mFragment.getColorGrid().getChosen())
+                .isEqualTo(mActivity.getColor(R.color.SIM_color_blue800));
     }
 
     @Test
@@ -194,8 +192,8 @@ public class RenameMobileNetworkDialogFragmentTest {
         startDialog();
         mFragment.populateView(view);
 
-        final Spinner colorSpinnerView = mFragment.getColorSpinnerView();
-        assertThat(colorSpinnerView.getSelectedItemPosition()).isEqualTo(2);
+        assertThat(mFragment.getColorGrid().getChosen())
+                .isEqualTo(mActivity.getColor(R.color.SIM_color_green800));
     }
 
     /**

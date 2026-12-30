@@ -16,33 +16,35 @@
 
 package com.android.settings.accessibility;
 
+import android.app.Dialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.TextView;
+import android.widget.ScrollView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+
+import app.cosmic.hue.BallDrawable;
+import app.cosmic.hue.ColourGrid;
 
 /**
  * Grid preference that allows the user to pick a color from a predefined set of
  * colors. Optionally shows a preview in the preference item.
  */
 public class ColorPreference extends ListDialogPreference {
-    private ColorDrawable mPreviewColor;
     private boolean mPreviewEnabled;
 
     public ColorPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
 
-        setDialogLayoutResource(R.layout.grid_picker_dialog);
-        setListItemLayoutResource(R.layout.color_picker_item);
+        setPreviewEnabled(true);
     }
 
     /**
@@ -86,19 +88,8 @@ public class ColorPreference extends ListDialogPreference {
 
         if (mPreviewEnabled) {
             final ImageView previewImage = (ImageView) view.findViewById(R.id.color_preview);
-            final int argb = getValue();
-            if (Color.alpha(argb) < 255) {
-                previewImage.setBackgroundResource(R.drawable.transparency_tileable);
-            } else {
-                previewImage.setBackground(null);
-            }
-
-            if (mPreviewColor == null) {
-                mPreviewColor = new ColorDrawable(argb);
-                previewImage.setImageDrawable(mPreviewColor);
-            } else {
-                mPreviewColor.setColor(argb);
-            }
+            previewImage.setImageDrawable(new BallDrawable(getValue(),
+                    getContext().getResources().getDisplayMetrics().density));
 
             final CharSequence summary = getSummary();
             if (!TextUtils.isEmpty(summary)) {
@@ -111,29 +102,39 @@ public class ColorPreference extends ListDialogPreference {
         }
     }
 
+    /** The colors as small planets, with their names where there are few enough. */
+    @Override
+    protected void onPrepareDialogBuilder(AlertDialog.Builder builder,
+            DialogInterface.OnClickListener listener) {
+        final CharSequence[] titles = new CharSequence[getValueCount()];
+        final int[] values = new int[titles.length];
+        for (int i = 0; i < titles.length; i++) {
+            values[i] = getValueAt(i);
+            titles[i] = getTitleAt(i);
+        }
+        final ColourGrid grid = new ColourGrid(getContext());
+        grid.show(values, titles);
+        grid.setChosen(getValue());
+        grid.setOnPick(color -> {
+            if (callChangeListener(color)) {
+                setValue(color);
+            }
+            final Dialog dialog = getDialog();
+            if (dialog != null) {
+                dialog.dismiss();
+            }
+        });
+        final float density = getContext().getResources().getDisplayMetrics().density;
+        final int side = Math.round(20 * density);
+        grid.setPadding(side, Math.round(12 * density), side, Math.round(4 * density));
+        final ScrollView scroll = new ScrollView(getContext());
+        scroll.addView(grid);
+        builder.setView(scroll);
+        builder.setPositiveButton(null, null);
+    }
+
     @Override
     protected void onBindListItem(View view, int index) {
-        final int argb = getValueAt(index);
-        final int alpha = Color.alpha(argb);
-
-        final ImageView swatch = (ImageView) view.findViewById(R.id.color_swatch);
-        if (alpha < 255) {
-            swatch.setBackgroundResource(R.drawable.transparency_tileable);
-        } else {
-            swatch.setBackground(null);
-        }
-
-        final Drawable foreground = swatch.getDrawable();
-        if (foreground instanceof ColorDrawable) {
-            ((ColorDrawable) foreground).setColor(argb);
-        } else {
-            swatch.setImageDrawable(new ColorDrawable(argb));
-        }
-
-        final CharSequence title = getTitleAt(index);
-        if (title != null) {
-            final TextView summary = (TextView) view.findViewById(R.id.summary);
-            summary.setText(title);
-        }
+        // There is no list, as the colors are in a grid of their own.
     }
 }

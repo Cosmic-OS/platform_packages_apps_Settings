@@ -123,6 +123,13 @@ public abstract class ListDialogPreference extends CustomDialogPreferenceCompat 
     }
 
     /**
+     * @return how many values there are
+     */
+    protected int getValueCount() {
+        return mEntryValues.length;
+    }
+
+    /**
      * @return the value at the specified index
      */
     protected int getValueAt(int index) {

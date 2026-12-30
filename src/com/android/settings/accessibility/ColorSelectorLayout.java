@@ -18,77 +18,53 @@ package com.android.settings.accessibility;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.view.View;
-import android.widget.CompoundButton;
-import android.widget.LinearLayout;
-import android.widget.RadioButton;
+import android.widget.FrameLayout;
+import android.widget.ScrollView;
 
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
-import com.android.settings.R;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.stream.Collectors;
+import app.cosmic.hue.ColourGrid;
 
 /**
- * Layout for Screen flash notification color picker.
+ * Layout for Screen flash notification color picker. The colors are shown as they are, although the
+ * screen flashes in a see-through variant of them.
  */
-public class ColorSelectorLayout extends LinearLayout {
-    // Holds the checked id. The selection is empty by default
-    private int mCheckedId = -1;
-    // Tracks children radio buttons checked state
-    private CompoundButton.OnCheckedChangeListener mChildOnCheckedChangeListener;
+public class ColorSelectorLayout extends FrameLayout {
+    private final ScreenFlashNotificationColor[] mColors = ScreenFlashNotificationColor.values();
+    private final ColourGrid mGrid;
+    // Holds the index of the checked color. The selection is empty by default
+    private int mChecked = -1;
 
     private ColorSelectorLayout.OnCheckedChangeListener mOnCheckedChangeListener;
 
-    private final List<Integer> mRadioButtonResourceIds = Arrays.asList(
-            R.id.color_radio_button_00,
-            R.id.color_radio_button_01,
-            R.id.color_radio_button_02,
-            R.id.color_radio_button_03,
-            R.id.color_radio_button_04,
-            R.id.color_radio_button_05,
-            R.id.color_radio_button_06,
-            R.id.color_radio_button_07,
-            R.id.color_radio_button_08,
-            R.id.color_radio_button_09,
-            R.id.color_radio_button_10,
-            R.id.color_radio_button_11
-    );
-
-    private List<Integer> mColorList;
-
     public ColorSelectorLayout(Context context) {
-        super(context);
-        mChildOnCheckedChangeListener = new CheckedStateTracker();
-        inflate(mContext, R.layout.layout_color_selector, this);
-        init();
-        mColorList = Arrays.stream(mContext.getResources()
-                        .getIntArray(R.array.screen_flash_notification_preset_opacity_colors))
-                .boxed()
-                .collect(Collectors.toList());
+        this(context, null);
     }
 
     public ColorSelectorLayout(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        mChildOnCheckedChangeListener = new CheckedStateTracker();
-        inflate(mContext, R.layout.layout_color_selector, this);
-        init();
-        mColorList = Arrays.stream(mContext.getResources()
-                        .getIntArray(R.array.screen_flash_notification_preset_opacity_colors))
-                .boxed()
-                .collect(Collectors.toList());
-    }
-
-    private void init() {
-        for (int resId : mRadioButtonResourceIds) {
-            RadioButton radioButton = findViewById(resId);
-            if (radioButton != null) {
-                radioButton.setOnCheckedChangeListener(mChildOnCheckedChangeListener);
-            }
+        final int[] shown = new int[mColors.length];
+        final CharSequence[] names = new CharSequence[mColors.length];
+        for (int i = 0; i < mColors.length; i++) {
+            shown[i] = mColors[i].mOpaqueColorInt;
+            names[i] = context.getString(mColors[i].mStringRes);
         }
+        mGrid = new ColourGrid(context);
+        mGrid.show(shown, names);
+        mGrid.setOnPick(color -> {
+            for (int i = 0; i < mColors.length; i++) {
+                if (mColors[i].mOpaqueColorInt == color) {
+                    setChecked(i);
+                }
+            }
+        });
+        final float density = context.getResources().getDisplayMetrics().density;
+        final int side = Math.round(20 * density);
+        mGrid.setPadding(side, Math.round(12 * density), side, 0);
+        final ScrollView scroll = new ScrollView(context);
+        scroll.addView(mGrid);
+        addView(scroll);
     }
 
     void setOnCheckedChangeListener(ColorSelectorLayout.OnCheckedChangeListener listener) {
@@ -96,68 +72,30 @@ public class ColorSelectorLayout extends LinearLayout {
     }
 
     void setCheckedColor(@ColorInt int color) {
-        int resId = getResId(mColorList.indexOf(color));
-        if (resId != NO_ID && resId == mCheckedId) return;
-
-        if (mCheckedId != NO_ID) {
-            setCheckedStateForView(mCheckedId, false);
+        int index = -1;
+        for (int i = 0; i < mColors.length; i++) {
+            if (mColors[i].mColorInt == color) {
+                index = i;
+            }
         }
+        if (index != -1 && index == mChecked) return;
 
-        if (resId != NO_ID) {
-            setCheckedStateForView(resId, true);
-        }
-
-        setCheckedId(resId);
+        mGrid.setChosen(index == -1 ? null : mColors[index].mOpaqueColorInt);
+        setChecked(index);
     }
 
     int getCheckedColor(int defaultColor) {
-        int checkedItemIndex = mRadioButtonResourceIds.indexOf(mCheckedId);
-        if (checkedItemIndex < 0 || checkedItemIndex >= mColorList.size()) {
-            return defaultColor;
-        } else {
-            return mColorList.get(checkedItemIndex);
-        }
+        return mChecked == -1 ? defaultColor : mColors[mChecked].mColorInt;
     }
 
-    private int getResId(int index) {
-        if (index < 0 || index >= mRadioButtonResourceIds.size()) {
-            return NO_ID;
-        } else {
-            return mRadioButtonResourceIds.get(index);
-        }
-    }
-
-    private void setCheckedId(int resId) {
-        mCheckedId = resId;
+    private void setChecked(int index) {
+        mChecked = index;
         if (mOnCheckedChangeListener != null) {
             mOnCheckedChangeListener.onCheckedChanged(this);
         }
     }
 
-    private void setCheckedStateForView(int viewId, boolean checked) {
-        final View checkedView = findViewById(viewId);
-        if (checkedView instanceof RadioButton) {
-            ((RadioButton) checkedView).setChecked(checked);
-        }
-    }
-
     interface OnCheckedChangeListener {
         void onCheckedChanged(ColorSelectorLayout group);
-    }
-
-    private class CheckedStateTracker implements CompoundButton.OnCheckedChangeListener {
-        @Override
-        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-            if (!isChecked) {
-                return;
-            }
-
-            if (mCheckedId != NO_ID) {
-                setCheckedStateForView(mCheckedId, false);
-            }
-
-            int id = buttonView.getId();
-            setCheckedId(id);
-        }
     }
 }

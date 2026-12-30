@@ -60,12 +60,13 @@
 
         </LinearLayout>
 
-        <Spinner
-            android:id="@+id/color_spinner"
+        <app.cosmic.hue.ColourGrid
+            android:id="@+id/color_grid"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/sim_color_spinner_padding"
-            android:layout_marginEnd="@dimen/sim_color_spinner_padding"/>
+            android:layout_marginStart="@dimen/sim_content_padding"
+            android:layout_marginTop="@dimen/sim_label_padding"
+            android:layout_marginEnd="@dimen/sim_content_padding"/>
 
         <LinearLayout
             android:orientation="vertical"

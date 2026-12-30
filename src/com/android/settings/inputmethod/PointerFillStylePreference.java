@@ -25,15 +25,9 @@ import static android.view.PointerIcon.POINTER_ICON_VECTOR_STYLE_FILL_RED;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Color;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.provider.Settings;
 import android.util.AttributeSet;
 import android.view.PointerIcon;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -42,15 +36,26 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 
+import app.cosmic.hue.ColourGrid;
+
 
 public class PointerFillStylePreference extends Preference {
-    private static final int[] STATE_HOVERED_SELECTED =
-            new int[]{android.R.attr.state_hovered, android.R.attr.state_selected};
-    private static final int[] STATE_SELECTED = new int[]{android.R.attr.state_selected};
-    private static final int[] STATE_HOVERED = new int[]{android.R.attr.state_hovered};
-    private static final int[] STATE_DEFAULT = new int[]{};
-
-    @Nullable private LinearLayout mButtonHolder;
+    private static final int[] STYLES = {
+            POINTER_ICON_VECTOR_STYLE_FILL_BLACK,
+            POINTER_ICON_VECTOR_STYLE_FILL_GREEN,
+            POINTER_ICON_VECTOR_STYLE_FILL_RED,
+            POINTER_ICON_VECTOR_STYLE_FILL_PINK,
+            POINTER_ICON_VECTOR_STYLE_FILL_BLUE,
+            POINTER_ICON_VECTOR_STYLE_FILL_PURPLE,
+    };
+    private static final int[] NAMES = {
+            R.string.pointer_fill_style_black_button,
+            R.string.pointer_fill_style_green_button,
+            R.string.pointer_fill_style_red_button,
+            R.string.pointer_fill_style_pink_button,
+            R.string.pointer_fill_style_blue_button,
+            R.string.pointer_fill_style_purple_button,
+    };
 
     public PointerFillStylePreference(@NonNull Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -62,79 +67,42 @@ public class PointerFillStylePreference extends Preference {
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
 
-        mButtonHolder = (LinearLayout) holder.findViewById(R.id.button_holder);
-        // Intercept hover events so container does not highlight when hovering buttons.
-        if (mButtonHolder != null) {
-            mButtonHolder.setOnHoverListener((v, e) -> true);
-        }
-
-        int currentStyle = getPreferenceDataStore().getInt(Settings.System.POINTER_FILL_STYLE,
-                POINTER_ICON_VECTOR_STYLE_FILL_BLACK);
-        initStyleButton(holder, R.id.button_black, POINTER_ICON_VECTOR_STYLE_FILL_BLACK,
-                currentStyle);
-        initStyleButton(holder, R.id.button_green, POINTER_ICON_VECTOR_STYLE_FILL_GREEN,
-                currentStyle);
-        initStyleButton(holder, R.id.button_red, POINTER_ICON_VECTOR_STYLE_FILL_RED,
-                currentStyle);
-        initStyleButton(holder, R.id.button_pink, POINTER_ICON_VECTOR_STYLE_FILL_PINK,
-                currentStyle);
-        initStyleButton(holder, R.id.button_blue, POINTER_ICON_VECTOR_STYLE_FILL_BLUE,
-                currentStyle);
-        initStyleButton(holder, R.id.button_purple, POINTER_ICON_VECTOR_STYLE_FILL_PURPLE,
-                currentStyle);
-    }
-
-    private void initStyleButton(@NonNull PreferenceViewHolder holder, int id, int style,
-            int currentStyle) {
-        ImageView button = (ImageView) holder.findViewById(id);
-        if (button == null) {
+        final ColourGrid grid = (ColourGrid) holder.findViewById(R.id.button_holder);
+        if (grid == null) {
             return;
         }
-        tintButtonByStyle(button, style);
-        button.setOnClickListener(
-                (v) -> {
-                    getPreferenceDataStore().putInt(Settings.System.POINTER_FILL_STYLE, style);
-                    setButtonChecked(id);
-                });
-        button.setSelected(style == currentStyle);
-        button.setPointerIcon(PointerIcon.getSystemIcon(getContext(), PointerIcon.TYPE_ARROW));
+        // Intercept hover events so container does not highlight when hovering colors.
+        grid.setOnHoverListener((v, e) -> true);
+
+        final int currentStyle = getPreferenceDataStore().getInt(Settings.System.POINTER_FILL_STYLE,
+                POINTER_ICON_VECTOR_STYLE_FILL_BLACK);
+        final int[] colors = new int[STYLES.length];
+        final CharSequence[] names = new CharSequence[STYLES.length];
+        Integer current = null;
+        for (int i = 0; i < STYLES.length; i++) {
+            colors[i] = getColorOfStyle(STYLES[i]);
+            names[i] = getContext().getString(NAMES[i]);
+            if (STYLES[i] == currentStyle) {
+                current = colors[i];
+            }
+        }
+        grid.show(colors, names);
+        grid.setChosen(current);
+        grid.setOnPick(color -> {
+            for (int i = 0; i < colors.length; i++) {
+                if (colors[i] == color) {
+                    getPreferenceDataStore().putInt(Settings.System.POINTER_FILL_STYLE, STYLES[i]);
+                }
+            }
+        });
     }
 
-    private void tintButtonByStyle(ImageView button, int style) {
-        int[] attrs = {com.android.internal.R.attr.pointerIconVectorFill};
+    private int getColorOfStyle(int style) {
+        final int[] attrs = {com.android.internal.R.attr.pointerIconVectorFill};
         try (TypedArray ta = getContext().obtainStyledAttributes(
                 PointerIcon.vectorFillStyleToResource(style), attrs)) {
             // Index 0, as there is only one attribute returned here.
-            int color = ta.getColor(/* index= */ 0, Color.BLACK);
-            StateListDrawable stateListDrawable = (StateListDrawable) button.getDrawable();
-            tintDrawableByLayerId(stateListDrawable, STATE_HOVERED_SELECTED,
-                    R.id.tintableCircleHoveredSelected, color);
-            tintDrawableByLayerId(stateListDrawable, STATE_SELECTED, R.id.tintableCircleSelected,
-                    color);
-            tintDrawableByLayerId(stateListDrawable, STATE_HOVERED, R.id.tintableCircleHovered,
-                    color);
-            tintDrawableByLayerId(stateListDrawable, STATE_DEFAULT, R.id.tintableCircleDefault,
-                    color);
-        }
-    }
-
-    private void tintDrawableByLayerId(StateListDrawable stateListDrawable, int[] stateSet,
-            int layerId, int color) {
-        int index = stateListDrawable.findStateDrawableIndex(stateSet);
-        LayerDrawable layerDrawable = (LayerDrawable) stateListDrawable.getStateDrawable(index);
-        Drawable drawable = layerDrawable.findDrawableByLayerId(layerId);
-        drawable.setTint(color);
-    }
-
-    private void setButtonChecked(int id) {
-        if (mButtonHolder == null) {
-            return;
-        }
-        for (int i = 0; i < mButtonHolder.getChildCount(); i++) {
-            View child = mButtonHolder.getChildAt(i);
-            if (child instanceof ImageView) {
-                child.setSelected(child.getId() == id);
-            }
+            return ta.getColor(/* index= */ 0, Color.BLACK);
         }
     }
 }

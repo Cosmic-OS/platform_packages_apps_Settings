@@ -21,9 +21,6 @@ import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.graphics.Paint;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
 import android.os.Bundle;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
@@ -32,11 +29,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -48,6 +41,8 @@ import com.android.settings.R;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.network.SubscriptionUtil;
+
+import app.cosmic.hue.ColourGrid;
 
 import com.google.common.collect.ImmutableMap;
 
@@ -67,7 +62,7 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
     private SubscriptionManager mSubscriptionManager;
     private int mSubId;
     private EditText mNameView;
-    private Spinner mColorSpinner;
+    private ColourGrid mColorGrid;
     private Color[] mColors;
     private Map<Integer, Integer> mLightDarkMap;
 
@@ -95,8 +90,8 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
     }
 
     @VisibleForTesting
-    protected Spinner getColorSpinnerView() {
-        return mColorSpinner;
+    protected ColourGrid getColorGrid() {
+        return mColorGrid;
     }
 
     @Override
@@ -137,9 +132,7 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
                 .setPositiveButton(R.string.mobile_network_sim_name_rename, (dialog, which) -> {
                     mSubscriptionManager.setDisplayName(mNameView.getText().toString(), mSubId,
                             SubscriptionManager.NAME_SOURCE_USER_INPUT);
-                    final Color color = (mColorSpinner == null) ? mColors[0]
-                            : mColors[mColorSpinner.getSelectedItemPosition()];
-                    mSubscriptionManager.setIconTint(color.getColor(), mSubId);
+                    mSubscriptionManager.setIconTint(mColors[getChosenIndex()].getColor(), mSubId);
                 })
                 .setNegativeButton(android.R.string.cancel, null);
         return builder.create();
@@ -171,11 +164,15 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
                     getResources().getInteger(R.integer.sim_label_max_length)));
         }
 
-        mColorSpinner = view.findViewById(R.id.color_spinner);
-        final ColorAdapter adapter = new ColorAdapter(getContext(),
-                R.layout.dialog_mobile_network_color_picker_item, mColors);
-        mColorSpinner.setAdapter(adapter);
-        mColorSpinner.setSelection(getSimColorIndex(info.getIconTint()));
+        final int[] shown = new int[mColors.length];
+        final CharSequence[] labels = new CharSequence[mColors.length];
+        for (int i = 0; i < mColors.length; i++) {
+            shown[i] = getShownColor(mColors[i]);
+            labels[i] = mColors[i].getLabel();
+        }
+        mColorGrid = view.findViewById(R.id.color_grid);
+        mColorGrid.show(shown, labels);
+        mColorGrid.setChosen(shown[getSimColorIndex(info.getIconTint())]);
 
         if (Flags.isDualSimOnboardingEnabled()) {
             return;
@@ -205,72 +202,42 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
         return SettingsEnums.MOBILE_NETWORK_RENAME_DIALOG;
     }
 
-    private class ColorAdapter extends ArrayAdapter<Color> {
+    /** The color as the rest of the phone shows it, which is lighter by night. */
+    private int getShownColor(Color color) {
+        final boolean isDarkMode = (getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        return isDarkMode ? getDarkColor(color.getColor()) : color.getColor();
+    }
 
-        private Context mContext;
-        private int mItemResId;
-
-        public ColorAdapter(Context context, int resource, Color[] colors) {
-            super(context, resource, colors);
-            mContext = context;
-            mItemResId = resource;
-        }
-
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            final LayoutInflater inflater = (LayoutInflater)
-                    mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-
-            if (convertView == null) {
-                convertView = inflater.inflate(mItemResId, null);
+    private int getChosenIndex() {
+        final Integer chosen = mColorGrid == null ? null : mColorGrid.getChosen();
+        for (int i = 0; chosen != null && i < mColors.length; i++) {
+            if (getShownColor(mColors[i]) == chosen) {
+                return i;
             }
-            boolean isDarkMode = false;
-            if ((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                    == Configuration.UI_MODE_NIGHT_YES) {
-                isDarkMode = true;
-            }
-            ((ImageView) convertView.findViewById(R.id.color_icon))
-                    .setImageDrawable(getItem(position).getDrawable(isDarkMode));
-            ((TextView) convertView.findViewById(R.id.color_label))
-                    .setText(getItem(position).getLabel());
-
-            return convertView;
         }
-
-        @Override
-        public View getDropDownView(int position, View convertView, ViewGroup parent) {
-            return getView(position, convertView, parent);
-        }
+        return 0;
     }
 
     private Color[] getColors() {
         final Resources res = getContext().getResources();
         final int[] colorInts = res.getIntArray(R.array.sim_color_light);
         final String[] colorStrings = res.getStringArray(R.array.color_picker);
-        final int iconSize = res.getDimensionPixelSize(R.dimen.color_swatch_size);
-        final int strokeWidth = res.getDimensionPixelSize(R.dimen.color_swatch_stroke_width);
         final Color[] colors = new Color[colorInts.length];
         for (int i = 0; i < colors.length; i++) {
-            colors[i] = new Color(colorStrings[i], colorInts[i], iconSize, strokeWidth);
+            colors[i] = new Color(colorStrings[i], colorInts[i]);
         }
         return colors;
     }
 
-    private class Color {
+    private static class Color {
 
-        private String mLabel;
-        private int mColor;
-        private ShapeDrawable mDrawable;
+        private final String mLabel;
+        private final int mColor;
 
-        private Color(String label, int color, int iconSize, int strokeWidth) {
+        private Color(String label, int color) {
             mLabel = label;
             mColor = color;
-            mDrawable = new ShapeDrawable(new OvalShape());
-            mDrawable.setIntrinsicHeight(iconSize);
-            mDrawable.setIntrinsicWidth(iconSize);
-            mDrawable.getPaint().setStrokeWidth(strokeWidth);
-            mDrawable.getPaint().setStyle(Paint.Style.FILL_AND_STROKE);
-            mDrawable.getPaint().setColor(color);
         }
 
         private String getLabel() {
@@ -279,13 +246,6 @@ public class RenameMobileNetworkDialogFragment extends InstrumentedDialogFragmen
 
         private int getColor() {
             return mColor;
-        }
-
-        private ShapeDrawable getDrawable(boolean isDarkMode) {
-            if (isDarkMode) {
-                mDrawable.getPaint().setColor(getDarkColor(mColor));
-            }
-            return mDrawable;
         }
     }
 

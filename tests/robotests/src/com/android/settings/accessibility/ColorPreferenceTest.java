@@ -18,22 +18,23 @@ package com.android.settings.accessibility;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.preference.PreferenceViewHolder;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.android.settings.R;
+
+import app.cosmic.hue.BallDrawable;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -57,7 +58,6 @@ public class ColorPreferenceTest {
     private final String[] mColorTitles = {COLOR_TRANSPARENT, COLOR_WHITE, COLOR_BLACK};
     private View mRootView;
     private ImageView mImageView;
-    private TextView mTextView;
     private ColorPreference mColorPreference;
     private PreferenceViewHolder mViewHolder;
 
@@ -67,7 +67,6 @@ public class ColorPreferenceTest {
         mRootView = spy(new View(mContext));
         mViewHolder = spy(PreferenceViewHolder.createInstanceForTests(mRootView));
         mImageView = spy(new ImageView(mContext));
-        mTextView = spy(new TextView(mContext));
 
         final AttributeSet attributeSet = Robolectric.buildAttributeSet().build();
         mColorPreference = new ColorPreference(mContext, attributeSet);
@@ -114,7 +113,7 @@ public class ColorPreferenceTest {
     }
 
     @Test
-    public void onBindViewHolder_enabled_transparent_matchBackgroundResource() {
+    public void onBindViewHolder_enabled_showsPlanet() {
         doReturn(mImageView).when(mViewHolder).findViewById(R.id.color_preview);
         mColorPreference.setPreviewEnabled(true);
 
@@ -124,7 +123,7 @@ public class ColorPreferenceTest {
         mColorPreference.setValue(COLOR_TRANSPARENT_VALUE);
         mColorPreference.onBindViewHolder(mViewHolder);
 
-        verify(mImageView).setBackgroundResource(R.drawable.transparency_tileable);
+        verify(mImageView).setImageDrawable(any(BallDrawable.class));
     }
 
     @Test
@@ -152,49 +151,5 @@ public class ColorPreferenceTest {
         mColorPreference.onBindViewHolder(mViewHolder);
 
         verify(mImageView).setAlpha(0.2f);
-    }
-
-    @Test
-    public void onBindListItem_transparent_matchBackgroundResource() {
-        final int colorTransparentIndex = 0;
-        doReturn(mImageView).when(mRootView).findViewById(R.id.color_swatch);
-        doReturn(mTextView).when(mRootView).findViewById(R.id.summary);
-        mColorPreference.setTitles(mColorTitles);
-        mColorPreference.setValues(mColorValues);
-
-        mColorPreference.onBindListItem(mRootView, colorTransparentIndex);
-
-        verify(mImageView).setBackgroundResource(R.drawable.transparency_tileable);
-    }
-
-    @Test
-    public void onBindListItem_colorDrawable_matchColor() {
-        final int testIndex = 0;
-        final ColorDrawable colorDrawable = spy(new ColorDrawable());
-        doReturn(mImageView).when(mRootView).findViewById(R.id.color_swatch);
-        doReturn(colorDrawable).when(mImageView).getDrawable();
-        doReturn(mTextView).when(mRootView).findViewById(R.id.summary);
-        mColorPreference.setTitles(mColorTitles);
-        mColorPreference.setValues(mColorValues);
-
-        mColorPreference.onBindListItem(mRootView, testIndex);
-        final int argb = mColorPreference.getValueAt(testIndex);
-        final int alpha = Color.alpha(argb);
-
-        verify(colorDrawable).setColor(alpha);
-    }
-
-    @Test
-    public void onBindListItem_colorDrawable_matchSummary() {
-        final int testIndex = 0;
-        doReturn(mImageView).when(mRootView).findViewById(R.id.color_swatch);
-        doReturn(mTextView).when(mRootView).findViewById(R.id.summary);
-        mColorPreference.setTitles(mColorTitles);
-        mColorPreference.setValues(mColorValues);
-
-        mColorPreference.onBindListItem(mRootView, /* index= */ testIndex);
-        final CharSequence title = mColorPreference.getTitleAt(testIndex);
-
-        verify(mTextView).setText(title);
     }
 }
