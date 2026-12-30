@@ -85,22 +85,31 @@ open class MyDeviceInfoScreen :
 
     override fun getPreferenceHierarchy(context: Context, coroutineScope: CoroutineScope) =
         preferenceHierarchy(context) {
+            // Rows are only found in the group they are in on the page.
+            +PreferenceCategory(
+                key = PHONE_CATEGORY,
+                purpose = R.string.device_detail_category_purpose,
+                title = R.string.cosmic_about_phone,
+            ) += { +HardwareInfoScreen.KEY order 40 }
+            +PreferenceCategory(
+                key = FLIGHT_RECORD_CATEGORY,
+                purpose = R.string.device_detail_category_purpose,
+                title = R.string.cosmic_about_flight,
+            ) += { +FirmwareVersionScreen.KEY order 50 }
             +PreferenceCategory(
                 key = DEVICE_DETAIL_CATEGORY,
                 purpose = R.string.device_detail_category_purpose,
-                title = R.string.my_device_info_device_details_category_title,
+                title = R.string.cosmic_about_identity,
             ) +=
                 {
-                    +HardwareInfoScreen.KEY order 30
                     addAsync(coroutineScope, Dispatchers.Default) {
-                        +SimEidPreference(context) order 31
+                        +SimEidPreference(context) order 100
                     }
                     val activeModemCount = context.activeModemCount
                     val imeiList = context.getImeiList
                     for (i in 0 until activeModemCount) {
-                        +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 33)
+                        +ImeiPreference(context, i, activeModemCount, imeiList) order (i + 110)
                     }
-                    +FirmwareVersionScreen.KEY order 42
                 }
         }
 
@@ -109,6 +118,8 @@ open class MyDeviceInfoScreen :
     companion object {
         const val KEY = "my_device_info_pref_screen"
 
+        private const val PHONE_CATEGORY = "basic_info_category"
+        private const val FLIGHT_RECORD_CATEGORY = "flight_record_category"
         internal const val DEVICE_DETAIL_CATEGORY = "device_detail_category"
     }
 }
