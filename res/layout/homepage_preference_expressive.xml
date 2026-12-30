@@ -21,7 +21,7 @@
     android:layout_height="wrap_content"
     android:paddingStart="?android:attr/listPreferredItemPaddingStart"
     android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-    android:minHeight="72dp"
+    android:minHeight="62dp"
     android:gravity="center_vertical"
     android:background="?android:attr/selectableItemBackground"
     android:clipToPadding="false"
@@ -50,8 +50,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
         android:paddingStart="@dimen/homepage_preference_text_padding_start_expressive"
         android:paddingEnd="16dp">
 
@@ -76,7 +76,7 @@
             android:textAlignment="viewStart"
             android:textAppearance="?android:attr/textAppearanceSmall"
             android:textColor="@color/settingslib_text_color_secondary"
-            android:maxLines="4"
+            android:maxLines="2"
             style="@style/PreferenceSummaryTextStyle"/>
     </RelativeLayout>
 

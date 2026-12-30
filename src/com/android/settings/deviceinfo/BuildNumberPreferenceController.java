@@ -34,6 +34,7 @@ import android.provider.Settings;
 import android.text.BidiFormatter;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.VisibleForTesting;
@@ -45,6 +46,7 @@ import com.android.settings.Utils;
 import com.android.settings.biometrics.IdentityCheckBiometricErrorDialog;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settings.core.InstrumentedPreferenceFragment;
+import com.android.settings.cosmic.AboutHeader;
 import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.password.ChooseLockSettingsHelper;
@@ -350,6 +352,10 @@ public class BuildNumberPreferenceController extends BasePreferenceController im
      * Enables development settings. Only call this after confirming password.
      */
     private void enableDevelopmentSettings() {
+        final View header = mActivity == null ? null : mActivity.findViewById(R.id.cos_version_header);
+        if (header instanceof AboutHeader) {
+            ((AboutHeader) header).cheer();
+        }
         mDevHitCountdown = enableDevOptionsRestrictionOverride() ? -1 : 0;
         mProcessingLastDevHit = false;
         DevelopmentSettingsEnabler.setDevelopmentSettingsEnabled(mContext, true);

@@ -35,6 +35,7 @@ import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.api.SettingsApiContext;
 import com.android.settings.biometrics.fingerprint2.BiometricsEnvironment;
 import com.android.settings.core.instrumentation.ElapsedTimeUtils;
+import com.android.settings.cosmic.SettingsPages;
 import com.android.settings.development.DeveloperOptionsActivityLifecycle;
 import com.android.settings.flags.Flags;
 import com.android.settings.fuelgauge.BatterySettingsStorage;
@@ -139,6 +140,7 @@ public class SettingsApplication extends Application {
         }
 
         registerActivityLifecycleCallbacks(new DeveloperOptionsActivityLifecycle());
+        SettingsPages.install(this);
 
         MSDLPlayerWrapper.INSTANCE.createPlayer(this);
     }

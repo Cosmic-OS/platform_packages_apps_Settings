@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Cosmic-OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Groups of the home page -->
+    <string name="cosmic_group_connected">Connected</string>
+    <string name="cosmic_group_look">Look and sound</string>
+    <string name="cosmic_group_attention">Apps and attention</string>
+    <string name="cosmic_group_phone">This phone</string>
+    <string name="cosmic_group_private">Private and safe</string>
+    <string name="cosmic_group_help">Help</string>
+
+    <!-- The way to Galaxy -->
+    <string name="cosmic_galaxy" translatable="false">Galaxy</string>
+    <string name="cosmic_galaxy_line">Make this phone yours</string>
+
+    <!-- What pages say at a glance. The name of the page stands in front of the longer ones. -->
+    <string name="cosmic_on">On</string>
+    <string name="cosmic_off">Off</string>
+    <string name="cosmic_battery_left">About <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="time" example="22 hours">%1$s</xliff:g> left</string>
+    <string name="cosmic_battery_in_use">In use</string>
+    <string name="cosmic_battery_charging">Charging</string>
+    <string name="cosmic_battery_full_in">Full in <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="time" example="40 minutes">%1$s</xliff:g></string>
+    <string name="cosmic_storage_of">Used, of <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="size" example="256 GB">%1$s</xliff:g></string>
+    <string name="cosmic_security_safe">Locked</string>
+    <string name="cosmic_security_safe_line">Only you can unlock this phone</string>
+    <string name="cosmic_security_open">No lock</string>
+    <string name="cosmic_security_open_line">Anyone can open this phone</string>
+    <string name="cosmic_system_current">Current</string>
+    <string name="cosmic_system_old">Update</string>
+    <string name="cosmic_system_line">Security update of <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="day" example="1 Dec 2026">%1$s</xliff:g></string>
+    <string name="cosmic_network_wifi">Wi\u2011Fi</string>
+    <string name="cosmic_network_wifi_line">Connected</string>
+    <string name="cosmic_network_speed">Connected at <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="speed" example="240">%1$d</xliff:g> Mb/s</string>
+    <string name="cosmic_network_mobile">Mobile</string>
+    <string name="cosmic_network_mobile_line">Using mobile data</string>
+    <string name="cosmic_network_other">Online</string>
+    <string name="cosmic_network_other_line">Connected</string>
+    <string name="cosmic_network_none">Offline</string>
+    <string name="cosmic_network_none_line">Not connected to anything</string>
+    <string name="cosmic_devices_off">Bluetooth is off</string>
+    <string name="cosmic_devices_none">None now</string>
+    <string name="cosmic_devices_connected">Connected</string>
+    <string name="cosmic_devices_charge">Connected, <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="charge" example="70%">%1$s</xliff:g> charged</string>
+    <plurals name="cosmic_devices_known">
+        <item quantity="one"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="count" example="1">%d</xliff:g> device is known</item>
+        <item quantity="other"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="count" example="3">%d</xliff:g> devices are known</item>
+    </plurals>
+    <string name="cosmic_display_follows">Follows the light around you</string>
+    <string name="cosmic_display_fixed">Stays as you set it</string>
+    <string name="cosmic_sound_ring">Rings</string>
+    <string name="cosmic_sound_vibrate">Vibrates only</string>
+    <string name="cosmic_sound_silent">Silent</string>
+    <string name="cosmic_apps_line">On this phone</string>
+    <string name="cosmic_notifications_line">History, bubbles, lock screen</string>
+    <string name="cosmic_modes_on">Interruptions are limited</string>
+    <string name="cosmic_modes_off">Everything comes through</string>
+    <string name="cosmic_location_on">Apps you allow can see where you are</string>
+    <string name="cosmic_location_off">No app can see where you are</string>
+    <string name="cosmic_accounts_line">On this phone</string>
+    <string name="cosmic_emergency_line">SOS, medical details, alerts</string>
+    <string name="cosmic_privacy_line">Permissions and what is shared</string>
+    <string name="cosmic_access_line">Screen reader, text, touch</string>
+    <plurals name="cosmic_access_on">
+        <item quantity="one">Aid in use</item>
+        <item quantity="other">Aids in use</item>
+    </plurals>
+
+    <!-- About phone -->
+    <string name="cosmic_about_astronaut">An astronaut with the comet Halley in their hands. Double tap for a wave.</string>
+    <string name="cosmic_about_launch">Time since launch</string>
+    <string name="cosmic_about_android">Android</string>
+    <string name="cosmic_about_patch">Security update</string>
+    <string name="cosmic_about_battery">Battery health</string>
+    <string name="cosmic_about_battery_good">Good</string>
+    <string name="cosmic_about_battery_cold">Too cold</string>
+    <string name="cosmic_about_battery_hot">Too hot</string>
+    <string name="cosmic_about_battery_bad">Needs service</string>
+    <string name="cosmic_about_battery_unknown">Unknown</string>
+    <string name="cosmic_about_phone">This phone</string>
+    <string name="cosmic_about_flight">Flight record</string>
+    <string name="cosmic_about_identity">Identity</string>
+    <string name="cosmic_about_papers">Papers</string>
+
+    <!-- Accessibility -->
+    <string name="cosmic_solid_cards">Solid cards instead of glass</string>
+    <string name="cosmic_solid_cards_line">Text is easier to read on them</string>
+</resources>

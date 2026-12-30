@@ -18,6 +18,8 @@ package com.android.settings.spa
 
 import android.content.Context
 import android.util.FeatureFlagUtils
+import androidx.compose.runtime.Composable
+import com.android.settings.cosmic.spaLook
 import com.android.settings.network.apn.ApnEditPageProvider
 import com.android.settings.print.PrintSettingsPageProvider
 import com.android.settings.spa.about.AboutPhonePageProvider
@@ -77,6 +79,7 @@ import com.android.settingslib.spa.framework.common.SettingsPageProviderReposito
 import com.android.settingslib.spa.framework.common.SpaEnvironment
 import com.android.settingslib.spa.framework.common.SpaLogger
 import com.android.settingslib.spa.framework.common.createSettingsPage
+import com.android.settingslib.spa.framework.theme.SpaLook
 import com.android.settingslib.spaprivileged.template.app.TogglePermissionAppListProvider
 import com.android.settingslib.spaprivileged.template.app.TogglePermissionAppListTemplate
 import com.android.settingslib.widget.theme.flags.Flags
@@ -165,6 +168,8 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
         if (FeatureFlagUtils.isEnabled(context, FeatureFlagUtils.SETTINGS_ENABLE_SPA_METRICS))
             SpaLogMetricsProvider // ToDo: Implement 'SpaLogProvider' for SPA settings.
         else object : SpaLogger {}
+
+    @Composable override fun look(): SpaLook? = spaLook()
 
     override val isSpaExpressiveEnabled by lazy {
         super.isSpaExpressiveEnabled || Flags.isExpressiveDesignEnabled()
