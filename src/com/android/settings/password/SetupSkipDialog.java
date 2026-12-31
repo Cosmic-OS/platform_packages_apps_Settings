@@ -29,8 +29,11 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.settings.SettingsEnums;
+import android.content.Context;
 import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.view.ContextThemeWrapper;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
@@ -99,6 +102,12 @@ public class SetupSkipDialog extends InstrumentedDialogFragment
     private record Content(CharSequence title, @StringRes int message,
             @StringRes int positiveButton, @StringRes int negativeButton) {}
 
+    /** The glass of a dialog of the setup. Its corners are those of the dialog, and not of the page below. */
+    public static Drawable glass(Context context) {
+        return new ContextThemeWrapper(context, R.style.Theme_Settings_SetupDialog)
+                .getDrawable(R.drawable.setup_dialog_background);
+    }
+
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         if (getArguments().getBoolean(EXTRA_KEY_USE_EXPRESSIVE_STYLE)) {
@@ -106,7 +115,7 @@ public class SetupSkipDialog extends InstrumentedDialogFragment
             return new MaterialAlertDialogBuilder(getContext(),
                     R.style.Theme_Settings_SetupDialog)
                     // The glass of the phone's own dialogs, which has room around it already.
-                    .setBackground(getContext().getDrawable(R.drawable.setup_dialog_background))
+                    .setBackground(glass(getContext()))
                     .setBackgroundInsetStart(0)
                     .setBackgroundInsetTop(0)
                     .setBackgroundInsetEnd(0)

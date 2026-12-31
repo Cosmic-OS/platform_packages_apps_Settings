@@ -35,6 +35,7 @@ import com.android.settings.SetupWizardUtils;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.password.ChooseLockSettingsHelper;
+import com.android.settings.password.SetupSkipDialog;
 import com.android.settings.flags.Flags;
 import static com.android.settings.accessibility.shared.utils.SetupWizardUtilKt.shouldShowFocusRingsInSuw;
 
@@ -110,8 +111,7 @@ public class SetupFingerprintEnrollFindSensor extends FingerprintEnrollFindSenso
                                     R.style.Theme_Settings_SetupDialog)
                                     // The glass of the phone's own dialogs, which has room
                                     // around it already.
-                                    .setBackground(getActivity().getDrawable(
-                                            R.drawable.setup_dialog_background))
+                                    .setBackground(SetupSkipDialog.glass(getActivity()))
                                     .setBackgroundInsetStart(0)
                                     .setBackgroundInsetTop(0)
                                     .setBackgroundInsetEnd(0)
