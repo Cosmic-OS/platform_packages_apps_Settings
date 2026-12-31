@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settingslib.spa.framework.theme.OnCard
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.NormalPaddingMixin
@@ -72,7 +73,8 @@ constructor(
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 SettingsTheme {
-                    content()
+                    // Its card belongs to the list, so it can't tell by itself that it isn't on the sky.
+                    OnCard(content)
                 }
             }
         }
