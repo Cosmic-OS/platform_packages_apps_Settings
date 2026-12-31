@@ -117,6 +117,8 @@ internal class Glif private constructor(private val page: GlifLayout, private va
     }
 
     private fun tint(image: ImageView, colour: Int) {
+        // A filter that the page has put on the drawing would win.
+        if (image.drawable?.colorFilter != null && image.drawable is VectorDrawable) image.drawable.mutate().clearColorFilter()
         if (image.imageTintList?.defaultColor != colour) image.imageTintList = ColorStateList.valueOf(colour)
     }
 
