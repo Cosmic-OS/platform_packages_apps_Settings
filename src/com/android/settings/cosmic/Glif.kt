@@ -26,6 +26,7 @@ import app.cosmic.pages.Dresser
 import app.cosmic.pages.PageLook
 import app.cosmic.pages.R as Marks
 import com.android.internal.widget.LockPatternView
+import com.android.settings.password.PasswordRequirementAdapter
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.textfield.TextInputLayout
@@ -49,7 +50,11 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         // A band in the colour of an ordinary page, below the clock of the status bar.
         page.findViewById<View>(Parts.id.sud_layout_protection)?.let { (it as? ProtectionLayout)?.setProtections(emptyList()) }
         // The planet is beside the title, and not in its way. The sign above stays in the middle.
-        page.findManagedViewById<View>(Parts.id.sud_layout_header)?.setTag(Marks.id.cosmic_pane, true)
+        page.findManagedViewById<View>(Parts.id.sud_layout_header)?.let { header ->
+            header.setTag(Marks.id.cosmic_pane, true)
+            // In a list it is the first row, or in it.
+            generateSequence(header.parent as? View) { it.parent as? View }.takeWhile { it !is RecyclerView && it !== page }.lastOrNull()?.setTag(Marks.id.cosmic_pane, true)
+        }
         dresser.wear(page) {
             page.headerTextView?.typeface = PageLook.typeface(page.context, dresser.theme)
             follow()
@@ -84,14 +89,14 @@ internal class Glif private constructor(private val page: GlifLayout, private va
             is Button -> Unit
             is EditText -> write(part, ink)
             is TextView -> if (part.background == null) write(part, if (part.currentTextColor == wrong || part.currentTextColor == WRONG) WRONG else if (part.id == Parts.id.suc_layout_title) ink else muted)
-            is ImageView -> if (part.background == null && (part.drawable as? VectorDrawable)?.let { it.intrinsicWidth <= SIGN * density } == true) tint(part, muted)
+            is ImageView -> if (part.id != Parts.id.sud_layout_icon && part.background == null && (part.drawable as? VectorDrawable)?.let { it.intrinsicWidth <= SIGN * density } == true) tint(part, muted)
             is LockPatternView -> if (part.getTag(Marks.id.cosmic_ink) != accent) {
                 part.setTag(Marks.id.cosmic_ink, accent)
                 part.setColors(accent, accent, WRONG)
                 part.setDotColors(ink, accent)
             }
-            // The rows of a list see to themselves.
-            is RecyclerView -> Unit
+            // The rows of settings see to themselves. What a PIN needs is a list too, and stands on the sky.
+            is RecyclerView -> if (part.adapter is PasswordRequirementAdapter) part.children.forEach(::sky)
             is TextInputLayout -> {
                 field(part)
                 part.children.forEach(::sky)
