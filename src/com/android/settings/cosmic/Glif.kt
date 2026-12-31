@@ -52,15 +52,6 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         // The planet is beside the title, and not in its way. The sign above stays in the middle.
         page.findManagedViewById<View>(Parts.id.sud_layout_header)?.let { header ->
             header.setTag(Marks.id.cosmic_pane, true)
-            // In a list it is the first row, or in it.
-            generateSequence(header.parent as? View) { it.parent as? View }.takeWhile { it !is RecyclerView && it !== page }.lastOrNull()?.let { row ->
-                row.setTag(Marks.id.cosmic_pane, true)
-                // The list was quicker and has made room for the planet too.
-                (row.getTag(Marks.id.cosmic_aside) as? Int)?.let { own ->
-                    row.setTag(Marks.id.cosmic_aside, null)
-                    row.setPaddingRelative(row.paddingStart, row.paddingTop, own, row.paddingBottom)
-                }
-            }
         }
         dresser.wear(page) {
             page.headerTextView?.typeface = PageLook.typeface(page.context, dresser.theme)
@@ -76,6 +67,7 @@ internal class Glif private constructor(private val page: GlifLayout, private va
     private fun follow() {
         page.findManagedViewById<View>(Parts.id.sud_layout_header)?.let { header ->
             sky(header)
+            alone(header)
             for (text in listOfNotNull(page.headerTextView, page.descriptionTextView)) aside(text)
         }
         page.findManagedViewById<ImageView>(Parts.id.sud_layout_icon)?.let { tint(it, accent) }
@@ -83,6 +75,16 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         val footer = page.getMixin(FooterBarMixin::class.java)?.buttonContainer
         if (footer?.background != null) footer.background = null
         page.children.forEach(::sky)
+    }
+
+    /** In a list the header is a row, or in one, and lists make room for the planet too. Here the texts do that themselves. */
+    private fun alone(header: View) {
+        val row = generateSequence(header) { it.parent as? View }.takeWhile { it !is RecyclerView && it !== page }.last()
+        if (row.parent !is RecyclerView) return
+        row.setTag(Marks.id.cosmic_pane, true)
+        val own = row.getTag(Marks.id.cosmic_aside) as? Int ?: return
+        row.setTag(Marks.id.cosmic_aside, null)
+        row.setPaddingRelative(row.paddingStart, row.paddingTop, own, row.paddingBottom)
     }
 
     /** What stands on the sky has its colours. A card keeps its own. */
