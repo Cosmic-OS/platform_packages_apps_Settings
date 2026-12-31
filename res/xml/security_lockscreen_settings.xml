@@ -20,6 +20,17 @@
     android:key="lockscreen_from_display_settings"
     android:title="@string/lockscreen_settings_title">
 
+    <!-- The editor is in Galaxy -->
+    <Preference
+        android:key="cosmic_lock_style"
+        android:title="@string/cosmic_lock_style"
+        android:summary="@string/cosmic_lock_style_line">
+        <intent
+            android:action="com.cosmic.galaxy.LOCK_SCREEN"
+            android:targetPackage="com.cosmic.galaxy"
+            android:targetClass="com.cosmic.galaxy.lock.LockEditor" />
+    </Preference>
+
     <PreferenceCategory
         android:key="lockscreen_what_to_show"
         android:title="@string/lockscreen_settings_what_to_show_category">
@@ -95,12 +106,6 @@
             android:title="@string/lockscreen_quick_affordances_title"
             android:summary="@string/summary_placeholder"
             settings:controller="com.android.settings.display.CustomizableLockScreenQuickAffordancesPreferenceController" />
-
-        <SwitchPreferenceCompat
-            android:key="lockscreen_double_line_clock_switch"
-            android:title="@string/lockscreen_double_line_clock_setting_toggle"
-            android:summary="@string/lockscreen_double_line_clock_summary"
-            settings:controller="com.android.settings.display.LockscreenClockPreferenceController" />
     </PreferenceCategory>
 
     <PreferenceCategory

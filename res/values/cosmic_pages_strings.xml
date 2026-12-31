@@ -16,6 +16,10 @@
     <string name="cosmic_galaxy" translatable="false">Galaxy</string>
     <string name="cosmic_galaxy_line">Make this phone yours</string>
 
+    <!-- The way to the editor of the lock screen -->
+    <string name="cosmic_lock_style">Scene and clock</string>
+    <string name="cosmic_lock_style_line">Change how the lock screen and the always-on display look</string>
+
     <!-- What pages say at a glance. The name of the page stands in front of the longer ones. -->
     <string name="cosmic_on">On</string>
     <string name="cosmic_off">Off</string>
