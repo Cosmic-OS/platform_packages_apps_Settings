@@ -21,10 +21,17 @@
     <!-- Dialogs are of glass, like those of the system -->
     <style name="Theme.AlertDialog.Glass" parent="Theme.AlertDialog.SettingsLib.Expressive">
         <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+        <item name="android:dialogCornerRadius">@*android:dimen/config_dialogCornerRadius</item>
     </style>
 
     <style name="Theme.DeviceDefault.AlertDialog.Glass" parent="Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive">
         <item name="android:windowBackground">@*android:drawable/dialog_background_glass</item>
+    </style>
+
+    <!-- Laid over a theme that has other dialogs -->
+    <style name="GlassDialogs" parent="">
+        <item name="alertDialogTheme">@style/Theme.AlertDialog.Glass</item>
+        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.Glass</item>
     </style>
 
     <style name="Transparent.Expressive">

@@ -149,6 +149,13 @@ public class DeviceAdminAdd extends CollapsingToolbarBaseActivity {
 
     private LayoutInflater mLayoutInflaternflater;
 
+    /** The page of SettingsLib wears a theme of its own when it is made, which has other dialogs. */
+    @Override
+    protected void onApplyThemeResource(Resources.Theme theme, int resid, boolean first) {
+        super.onApplyThemeResource(theme, resid, first);
+        theme.applyStyle(R.style.GlassDialogs, true);
+    }
+
     @Override
     protected void onCreate(Bundle icicle) {
         super.onCreate(icicle);
