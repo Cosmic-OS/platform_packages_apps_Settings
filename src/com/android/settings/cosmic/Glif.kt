@@ -53,7 +53,14 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         page.findManagedViewById<View>(Parts.id.sud_layout_header)?.let { header ->
             header.setTag(Marks.id.cosmic_pane, true)
             // In a list it is the first row, or in it.
-            generateSequence(header.parent as? View) { it.parent as? View }.takeWhile { it !is RecyclerView && it !== page }.lastOrNull()?.setTag(Marks.id.cosmic_pane, true)
+            generateSequence(header.parent as? View) { it.parent as? View }.takeWhile { it !is RecyclerView && it !== page }.lastOrNull()?.let { row ->
+                row.setTag(Marks.id.cosmic_pane, true)
+                // The list was quicker and has made room for the planet too.
+                (row.getTag(Marks.id.cosmic_aside) as? Int)?.let { own ->
+                    row.setTag(Marks.id.cosmic_aside, null)
+                    row.setPaddingRelative(row.paddingStart, row.paddingTop, own, row.paddingBottom)
+                }
+            }
         }
         dresser.wear(page) {
             page.headerTextView?.typeface = PageLook.typeface(page.context, dresser.theme)
