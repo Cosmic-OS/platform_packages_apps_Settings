@@ -71,8 +71,9 @@ class AboutHeader @JvmOverloads constructor(context: Context, attrs: AttributeSe
         orientation = VERTICAL
         gravity = Gravity.CENTER_HORIZONTAL
         clipChildren = false
+        CosmicPages.keepInk(this)
         astronaut.contentDescription = context.getString(R.string.cosmic_about_astronaut)
-        addView(astronaut, LayoutParams(dp(330), dp(330)))
+        addView(astronaut, LayoutParams(LayoutParams.MATCH_PARENT, dp(350)))
         system.text = "Cosmic-OS"
         system.isAccessibilityHeading = true
         for (line in listOf(system, version, phone)) {
@@ -102,7 +103,6 @@ class AboutHeader @JvmOverloads constructor(context: Context, attrs: AttributeSe
         dresser.sky.hero = SkyView.RISING
         if (tag != null) return
         tag = dresser
-        CosmicPages.keepInk(this)
         dresser.wear(this) { follow(dresser) }
         listOf(launched, android, patch, battery).forEach { dresser.glass(it, 22f) }
     }
