@@ -65,6 +65,7 @@ internal class Glif private constructor(private val page: GlifLayout, private va
     }
 
     private fun follow() {
+        for (id in SCROLLS) page.findViewById<View>(id)?.let(::end)
         page.findManagedViewById<View>(Parts.id.sud_layout_header)?.let { header ->
             sky(header)
             alone(header)
@@ -75,6 +76,20 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         val footer = page.getMixin(FooterBarMixin::class.java)?.buttonContainer
         if (footer?.background != null) footer.background = null
         page.children.forEach(::sky)
+    }
+
+    /** What scrolls goes on far behind the buttons below, which have no band of colour here. It ends above them instead, and fades. */
+    private fun end(scroll: View) {
+        val room = scroll.layoutParams as? ViewGroup.MarginLayoutParams ?: return
+        if (room.topMargin >= 0 && room.bottomMargin >= 0) return
+        val above = minOf(room.topMargin, 0)
+        val below = minOf(room.bottomMargin, 0)
+        scroll.setPaddingRelative(scroll.paddingStart, maxOf(scroll.paddingTop + above, 0), scroll.paddingEnd, maxOf(scroll.paddingBottom + below, 0))
+        room.topMargin -= above
+        room.bottomMargin -= below
+        scroll.layoutParams = room
+        scroll.isVerticalFadingEdgeEnabled = true
+        scroll.setFadingEdgeLength((FADE * density).toInt())
     }
 
     /** In a list the header is a row, or in one, and lists make room for the planet too. Here the texts do that themselves. */
@@ -171,10 +186,13 @@ internal class Glif private constructor(private val page: GlifLayout, private va
     }
 
     companion object {
-        /** How large a sign is at most, how round the button to go back is, and how wide a page with two sides is. In dp. */
+        /** How large a sign is at most, how round the button to go back is, how wide a page with two sides is, and how long the fade at the end of a list. In dp. */
         private const val SIGN = 48f
         private const val BACK = 23f
         private const val WIDE = 600f
+        private const val FADE = 22f
+
+        private val SCROLLS = intArrayOf(Parts.id.sud_recycler_view, Parts.id.sud_scroll_view)
 
         private const val WRONG = 0xFFFF8F85.toInt()
 
