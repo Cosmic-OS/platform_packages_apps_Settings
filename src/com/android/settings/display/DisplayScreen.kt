@@ -27,7 +27,6 @@ import com.android.settings.core.PreferenceScreenMixin
 import com.android.settings.display.darkmode.DarkModeScreen
 import com.android.settings.dream.ScreensaverScreen
 import com.android.settings.flags.Flags
-import com.android.settings.security.LockScreenPreferenceScreen
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PreferenceAvailabilityProvider
 import com.android.settingslib.metadata.PreferenceCategory as Category
@@ -88,15 +87,6 @@ open class DisplayScreen :
                         +AutoBrightnessScreen.KEY
                     }
             }
-            +Category(
-                "category_lock_display",
-                R.string.category_lock_display_purpose,
-                R.string.category_name_lock_display,
-            ) order -190 +=
-                {
-                    +LockScreenPreferenceScreen.KEY
-                    +AmbientDisplayAlwaysOnPreferenceScreen.KEY
-                }
             +Category(
                 "category_key_appearance",
                 R.string.category_key_appearance_purpose,

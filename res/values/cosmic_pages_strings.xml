@@ -17,8 +17,6 @@
     <string name="cosmic_galaxy_line">Make this phone yours</string>
 
     <!-- The way to the editor of the lock screen -->
-    <string name="cosmic_lock_style">Scene and clock</string>
-    <string name="cosmic_lock_style_line">Change how the lock screen and the always-on display look</string>
 
     <!-- What pages say at a glance. The name of the page stands in front of the longer ones. -->
     <string name="cosmic_on">On</string>
@@ -58,7 +56,7 @@
     <string name="cosmic_sound_vibrate">Vibrates only</string>
     <string name="cosmic_sound_silent">Silent</string>
     <string name="cosmic_apps_line">On this phone</string>
-    <string name="cosmic_notifications_line">History, bubbles, lock screen</string>
+    <string name="cosmic_notifications_line">Apps, history and conversations</string>
     <string name="cosmic_modes_on">Interruptions are limited</string>
     <string name="cosmic_modes_off">Everything comes through</string>
     <string name="cosmic_location_on">Apps you allow can see where you are</string>
@@ -88,7 +86,4 @@
     <string name="cosmic_about_identity">Identity</string>
     <string name="cosmic_about_papers">Papers</string>
 
-    <!-- Accessibility -->
-    <string name="cosmic_solid_cards">Solid cards instead of glass</string>
-    <string name="cosmic_solid_cards_line">Text is easier to read on them</string>
 </resources>

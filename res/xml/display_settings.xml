@@ -53,50 +53,6 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="category_lock_display"
-        android:title="@string/category_name_lock_display"
-        android:order="-190">
-
-        <Preference
-            android:key="lockscreen_from_display_settings"
-            android:title="@string/lockscreen_settings_title"
-            android:fragment="com.android.settings.security.LockscreenDashboardFragment"
-            settings:keywords="@string/keywords_ambient_display_screen"
-            settings:controller="com.android.settings.security.screenlock.LockScreenPreferenceController"/>
-
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="ambient_display_always_on_screen"
-            android:title="@string/doze_always_on_title2"
-            android:summary="@string/doze_always_on_summary"
-            android:fragment="com.android.settings.display.AmbientPreferenceFragment"
-            settings:searchable="false"
-            settings:controller="com.android.settings.display.AmbientDisplayAlwaysOnPreferenceScreenController"
-            settings:userRestriction="no_ambient_display" />
-
-        <com.android.settingslib.PrimarySwitchPreference
-            android:key="ambient_display_external_settings"
-            android:title="@string/ambient_display_screen_title"
-            android:summary="@string/doze_summary"
-            settings:controller="com.android.settings.display.AmbientDisplaySettingsController">
-            <intent android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
-        </com.android.settingslib.PrimarySwitchPreference>
-
-        <com.android.settingslib.RestrictedPreference
-            android:fragment="com.android.settings.display.FoldLockBehaviorSettings"
-            android:key="fold_lock_behavior"
-            android:title="@string/fold_lock_behavior_title"
-            settings:controller="com.android.settings.display.FoldLockBehaviorPreferenceController"
-            settings:keywords="@string/keywords_fold_lock_behavior" />
-
-        <com.android.settingslib.RestrictedPreference
-            android:key="screen_timeout"
-            android:title="@string/screen_timeout"
-            android:summary="@string/summary_placeholder"
-            android:fragment="com.android.settings.display.ScreenTimeoutSettings"
-            settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController"/>
-    </PreferenceCategory>
-
-    <PreferenceCategory
         android:key="category_key_appearance"
         android:title="@string/category_name_appearance"
         android:order="-180">
@@ -156,6 +112,19 @@
         android:key="category_other"
         android:title="@string/category_name_display_controls"
         android:order="-150">
+        <com.android.settingslib.RestrictedPreference
+            android:fragment="com.android.settings.display.FoldLockBehaviorSettings"
+            android:key="fold_lock_behavior"
+            android:title="@string/fold_lock_behavior_title"
+            settings:controller="com.android.settings.display.FoldLockBehaviorPreferenceController"
+            settings:keywords="@string/keywords_fold_lock_behavior" />
+
+        <com.android.settingslib.RestrictedPreference
+            android:key="screen_timeout"
+            android:title="@string/screen_timeout"
+            android:summary="@string/summary_placeholder"
+            android:fragment="com.android.settings.display.ScreenTimeoutSettings"
+            settings:controller="com.android.settings.display.ScreenTimeoutPreferenceController"/>
 
         <!--
             Standard auto-rotation preference that will be shown when device state based
