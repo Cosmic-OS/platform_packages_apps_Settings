@@ -54,7 +54,7 @@ internal class Glif private constructor(private val page: GlifLayout, private va
             header.setTag(Marks.id.cosmic_pane, true)
         }
         dresser.wear(page) {
-            page.headerTextView?.typeface = PageLook.typeface(page.context, dresser.theme)
+            page.headerTextView?.typeface = if (dresser.sky.isStep) PageLook.body(page.context) else PageLook.typeface(page.context, dresser.theme)
             follow()
         }
         // Buttons get other colours when they are turned on, and pages add to themselves later.
@@ -179,6 +179,8 @@ internal class Glif private constructor(private val page: GlifLayout, private va
     }
 
     private fun aside(text: TextView) {
+        // In the setup the planet is further down.
+        if (dresser.sky.isStep) return
         val room = (PageLook.PLANET * density).toInt()
         // On a wide screen the title is on the other side.
         val isWide = page.width > WIDE * density
