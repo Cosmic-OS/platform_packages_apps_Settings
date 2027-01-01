@@ -21,6 +21,7 @@ import android.content.pm.ApplicationInfo
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -35,7 +36,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settingslib.spa.framework.theme.DialogCorner
 import com.android.settingslib.spa.framework.theme.SettingsDimension
+import com.android.settingslib.spa.framework.theme.onPane
+import com.android.settingslib.spa.framework.theme.paneColor
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.asUser
@@ -74,6 +78,8 @@ fun InstantAppDomainsPreference(app: ApplicationInfo) {
 private fun Dialog(domainsState: State<Set<String>>, onDismissRequest: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismissRequest,
+        modifier = Modifier.onPane(DialogCorner),
+        containerColor = paneColor(AlertDialogDefaults.containerColor),
         confirmButton = {},
         title = {
             Text(stringResource(R.string.app_launch_supported_domain_urls_title))

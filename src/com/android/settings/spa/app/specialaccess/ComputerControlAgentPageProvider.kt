@@ -51,6 +51,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -84,9 +85,14 @@ import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.framework.compose.rememberContext
 import com.android.settingslib.spa.framework.compose.rememberDrawablePainter
+import com.android.settingslib.spa.framework.theme.MenuCorner
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.theme.SettingsRadius
 import com.android.settingslib.spa.framework.theme.SettingsSpace
+import com.android.settingslib.spa.framework.theme.menuShadow
+import com.android.settingslib.spa.framework.theme.menuShape
+import com.android.settingslib.spa.framework.theme.onPane
+import com.android.settingslib.spa.framework.theme.paneColor
 import com.android.settingslib.spa.framework.util.formatString
 import com.android.settingslib.spa.widget.preference.ListPreferenceOption
 import com.android.settingslib.spa.widget.preference.Preference
@@ -708,7 +714,14 @@ object ComputerControlAppInfoPageProvider : SettingsPageProvider {
                         stringResource(R.string.computer_control_automation_more_options),
                 )
             }
-            DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+            DropdownMenu(
+                expanded = showMenu,
+                onDismissRequest = { showMenu = false },
+                modifier = Modifier.onPane(MenuCorner),
+                shape = menuShape,
+                containerColor = paneColor(MenuDefaults.containerColor),
+                shadowElevation = menuShadow,
+            ) {
                 DropdownMenuItem(
                     text = {
                         Text(stringResource(R.string.computer_control_automation_clear_all_apps))

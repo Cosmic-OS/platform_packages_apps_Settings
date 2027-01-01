@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.view.descendants
 import androidx.fragment.app.Fragment
@@ -32,6 +33,7 @@ import app.cosmic.pages.PageHero
 import app.cosmic.pages.PageLook
 import app.cosmic.pages.Reading
 import app.cosmic.pages.SkyView
+import app.cosmic.pages.systemGlass
 import app.cosmic.world.PhoneTheme
 import com.android.settings.DisplaySettings
 import com.android.settings.SettingsApplication
@@ -132,6 +134,8 @@ private class PageOfGlass(private val sky: SkyView, private val theme: PhoneThem
 
     @Composable
     override fun button(): Modifier = Modifier.glass(24.dp, tint, GlassKind.CHIP, theme.glass, plain = tint)
+
+    override fun pane(corner: Dp): Modifier = Modifier.systemGlass(corner)
 
     private companion object {
         /** Far enough for the corners of a pane to be out of sight. */
