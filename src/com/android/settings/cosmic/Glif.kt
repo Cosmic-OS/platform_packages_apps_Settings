@@ -153,7 +153,9 @@ internal class Glif private constructor(private val page: GlifLayout, private va
         val own = button.backgroundTintList?.defaultColor ?: Color.TRANSPARENT
         val isFilled = button.getTag(Marks.id.cosmic_ink) as? Boolean ?: (Color.alpha(own) > 0).also { button.setTag(Marks.id.cosmic_ink, it) }
         if (isFilled) {
-            if (own != accent) button.backgroundTintList = shades(accent, ColorUtils.setAlphaComponent(ink, 0x24))
+            // Turned off it stays dark enough to be read, whatever part of the sky is behind it.
+            val off = ColorUtils.setAlphaComponent(ColorUtils.blendARGB(dresser.theme.world.top.toArgb(), ink, 0.16f), 0xE6)
+            if (own != accent || button.backgroundTintList?.getColorForState(intArrayOf(), own) != off) button.backgroundTintList = shades(accent, off)
         } else {
             val line = ColorUtils.setAlphaComponent(ink, 0x50)
             if (button.strokeWidth > 0 && button.strokeColor?.defaultColor != line) button.strokeColor = ColorStateList.valueOf(line)
